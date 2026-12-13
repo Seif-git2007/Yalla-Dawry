@@ -1,0 +1,8 @@
+node_modules
+.next
+.vercel
+data/store.json
+tsconfig.tsbuildinfo
+.env*.local
+
+.vercel

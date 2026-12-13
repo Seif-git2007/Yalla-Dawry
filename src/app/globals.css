@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark light;
+
+  /* Neutral Graphite & Chalk (Dark Default — zero green/olive wash, restrained Volt accent) */
+  --bg-canvas-rgb: 14 15 17;         /* #0E0F11 pure graphite */
+  --bg-surface-rgb: 22 24 27;        /* #16181B clean charcoal */
+  --bg-elevated-rgb: 30 33 38;       /* #1E2126 subtle raised */
+  --bg-muted-rgb: 39 43 50;          /* #272B32 */
+  --bg-ticket-rgb: 24 26 30;
+
+  --ink-primary-rgb: 243 244 246;    /* #F3F4F6 crisp chalk */
+  --ink-secondary-rgb: 178 184 194;  /* #B2B8C2 */
+  --ink-muted-rgb: 126 134 146;      /* #7E8692 */
+  --ink-inverse-rgb: 14 15 17;
+
+  /* Neutralized structural tones (no olive wash) */
+  --brand-turf-rgb: 36 39 45;
+  --brand-turf-deep-rgb: 26 29 34;
+  --brand-turf-light-rgb: 55 60 69;
+
+  /* Restrained Volt Lime — used ONLY as a rare focal accent */
+  --accent-volt-rgb: 190 238 56;     /* #BEEE38 */
+  --accent-volt-hover-rgb: 205 245 92;
+  --accent-volt-ink-rgb: 14 15 17;
+
+  /* Clean Chalk Primary Action for calm non-green buttons */
+  --action-primary-rgb: 243 244 246;
+  --action-primary-hover-rgb: 226 229 234;
+  --action-primary-ink-rgb: 14 15 17;
+
+  --signal-rec-rgb: 239 68 68;
+  --signal-success-rgb: 190 238 56;
+  --signal-warning-rgb: 234 179 8;
+  --signal-error-rgb: 248 113 113;
+
+  --bg-canvas: rgb(var(--bg-canvas-rgb));
+  --bg-surface: rgb(var(--bg-surface-rgb));
+  --bg-elevated: rgb(var(--bg-elevated-rgb));
+  --bg-muted: rgb(var(--bg-muted-rgb));
+  --bg-ticket: rgb(var(--bg-ticket-rgb));
+
+  --ink-primary: rgb(var(--ink-primary-rgb));
+  --ink-secondary: rgb(var(--ink-secondary-rgb));
+  --ink-muted: rgb(var(--ink-muted-rgb));
+  --ink-inverse: rgb(var(--ink-inverse-rgb));
+
+  --brand-turf: rgb(var(--brand-turf-rgb));
+  --brand-turf-deep: rgb(var(--brand-turf-deep-rgb));
+  --brand-turf-light: rgb(var(--brand-turf-light-rgb));
+
+  --accent-volt: rgb(var(--accent-volt-rgb));
+  --accent-volt-hover: rgb(var(--accent-volt-hover-rgb));
+  --accent-volt-soft: rgba(243, 244, 246, 0.08);
+  --accent-volt-ink: rgb(var(--accent-volt-ink-rgb));
+
+  --signal-rec: rgb(var(--signal-rec-rgb));
+  --signal-rec-soft: rgba(239, 68, 68, 0.14);
+  --signal-success: rgb(var(--signal-success-rgb));
+  --signal-success-soft: rgba(243, 244, 246, 0.08);
+  --signal-warning: rgb(var(--signal-warning-rgb));
+  --signal-warning-soft: rgba(234, 179, 8, 0.14);
+  --signal-error: rgb(var(--signal-error-rgb));
+  --signal-error-soft: rgba(248, 113, 113, 0.14);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-pitch: rgba(255, 255, 255, 0.22);
+
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --ease-pitch: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas-rgb: 246 247 248;
+  --bg-surface-rgb: 255 255 255;
+  --bg-elevated-rgb: 238 240 243;
+  --bg-muted-rgb: 226 229 234;
+  --bg-ticket-rgb: 255 255 255;
+
+  --ink-primary-rgb: 17 20 24;
+  --ink-secondary-rgb: 66 72 82;
+  --ink-muted-rgb: 107 114 128;
+  --ink-inverse-rgb: 255 255 255;
+
+  --brand-turf-rgb: 230 233 238;
+  --brand-turf-deep-rgb: 238 240 243;
+  --brand-turf-light-rgb: 212 216 224;
+
+  --accent-volt-rgb: 77 110 15;
+  --accent-volt-hover-rgb: 61 89 10;
+  --accent-volt-ink-rgb: 255 255 255;
+
+  --action-primary-rgb: 17 20 24;
+  --action-primary-hover-rgb: 39 44 52;
+  --action-primary-ink-rgb: 255 255 255;
+
+  --signal-rec-rgb: 204 38 45;
+  --signal-success-rgb: 77 110 15;
+  --signal-warning-rgb: 161 98 7;
+  --signal-error-rgb: 204 38 45;
+
+  --accent-volt-soft: rgba(17, 20, 24, 0.06);
+  --signal-rec-soft: rgba(204, 38, 45, 0.1);
+  --signal-success-soft: rgba(77, 110, 15, 0.08);
+  --signal-warning-soft: rgba(161, 98, 7, 0.1);
+  --signal-error-soft: rgba(204, 38, 45, 0.1);
+
+  --border-subtle: rgba(17, 20, 24, 0.09);
+  --border-strong: rgba(17, 20, 24, 0.18);
+  --border-pitch: rgba(17, 20, 24, 0.24);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ticket-Stub Notched Card (neutral graphite border, crisp cutout) */
+.ticket-stub {
+  position: relative;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-ticket);
+  -webkit-mask-image:
+    radial-gradient(circle 16px at 0 0, transparent 15.5px, #000 16px),
+    radial-gradient(circle 16px at 100% 0, transparent 15.5px, #000 16px),
+    radial-gradient(circle 16px at 0 100%, transparent 15.5px, #000 16px),
+    radial-gradient(circle 16px at 100% 100%, transparent 15.5px, #000 16px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 16px at 0 0, transparent 15.5px, #000 16px),
+    radial-gradient(circle 16px at 100% 0, transparent 15.5px, #000 16px),
+    radial-gradient(circle 16px at 0 100%, transparent 15.5px, #000 16px),
+    radial-gradient(circle 16px at 100% 100%, transparent 15.5px, #000 16px);
+  mask-composite: intersect;
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: transparent;
+  padding: 0;
+  border: none;
+  max-width: min(94vw, 680px);
+  max-height: 90dvh;
+  color: var(--ink-primary);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(8, 9, 11, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+/* Responsive Scoreboard Tables */
+@layer components {
+  .scoreboard-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--bg-surface);
+  }
+
+  .scoreboard-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scoreboard-table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-strong);
+    padding-block: 0.75rem;
+    padding-inline: 0.875rem;
+    text-align: start;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .scoreboard-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: 0.75rem;
+    padding-inline: 0.875rem;
+    text-align: start;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .scoreboard-table tbody td {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: 0.75rem;
+    padding-inline: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .scoreboard-table tbody tr:hover th,
+  .scoreboard-table tbody tr:hover td {
+    background: var(--bg-elevated);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
